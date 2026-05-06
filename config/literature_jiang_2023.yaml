@@ -1,0 +1,63 @@
+case:
+  name: jiang_2023_dynamic_spiral
+  description: SCO2 hydrodynamic spiral groove case from literature framework
+  model_level: nonisothermal_reynolds
+
+fluid:
+  name: CO2
+  property_model: CoolProp
+
+operating:
+  # The paper table gives the outer chamber pressure as 8 MPa.
+  # The extracted text does not include the inner outlet pressure; 0.5 MPa
+  # is used as the calibrated outlet backpressure for the hydrodynamic case.
+  p_in: 8.0e6
+  p_out: 0.5e6
+  T_in: 360.0
+  speed_rpm: 10000
+  rotation_direction: 1
+
+geometry:
+  ri: 0.05842
+  ro: 0.07778
+  rg: 0.069
+  h0: 6.0e-6
+  hg: 5.0e-6
+  groove_number: 12
+  spiral_angle_deg: 15.0
+  groove_width_ratio: 0.5
+  use_single_groove: true
+
+mesh:
+  nr: 50
+  nt: 36
+
+solver:
+  pressure_max_iter: 60
+  pressure_tol: 1.0e-6
+  coupled_max_iter: 12
+  coupled_tol: 5.0e-4
+  relaxation_p: 0.35
+  relaxation_T: 0.45
+  min_pressure: 1.0e5
+
+thermal:
+  enabled: true
+  model: enthalpy_relaxation
+  wall_temperature: 360.0
+  jt_factor: 1.0
+  wall_relaxation: 0.40
+  include_viscous_dissipation: true
+  viscous_heating_coeff: 0.005
+  Tmin: 220.0
+  Tmax: 500.0
+
+performance:
+  force_reference_pressure: zero
+  stiffness_dh: 0.1e-6
+  compute_stiffness: true
+
+output:
+  dir: results/jiang_2023_dynamic_spiral
+  save_fields: true
+  save_plots: true

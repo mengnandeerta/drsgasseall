@@ -1,0 +1,2 @@
+case_id,seal_type,heating_mode,p_outer_MPa,p_inner_MPa,Th_K,speed_rpm,h0_um,hg_um,opening_force_kN,stiffness_kN_um,leakage_g_s,Tout_K
+jiang_2023_dynamic_spiral,hydrodynamic,none,8.0,0.5,360,10000,6,5,49.79,0.65,7.72,323.03

@@ -1,0 +1,63 @@
+case:
+  name: design_shaft80_p1mpa
+  description: Preliminary spiral groove dry gas seal design for 80 mm shaft, 1.0 MPa inlet, 0.1 MPa outlet
+  model_level: nonisothermal_reynolds
+
+fluid:
+  name: CO2
+  property_model: CoolProp
+
+operating:
+  p_in: 1.0e6
+  p_out: 0.1e6
+  T_in: 300.0
+  speed_rpm: 10000
+  rotation_direction: 1
+
+geometry:
+  # Shaft diameter is 80 mm. The seal inner radius is set slightly outside
+  # the shaft radius for this preliminary face-seal design.
+  ri: 0.042
+  ro: 0.060
+  rg: 0.052
+  h0: 4.0e-6
+  hg: 5.0e-6
+  groove_number: 12
+  spiral_angle_deg: 25.0
+  groove_width_ratio: 0.5
+  use_single_groove: true
+
+mesh:
+  nr: 44
+  nt: 32
+
+solver:
+  pressure_max_iter: 60
+  pressure_tol: 2.0e-6
+  coupled_max_iter: 8
+  coupled_tol: 5.0e-4
+  relaxation_p: 0.35
+  relaxation_T: 0.45
+  min_pressure: 1.0e4
+
+thermal:
+  enabled: true
+  model: enthalpy_relaxation
+  wall_temperature: 300.0
+  jt_factor: 0.6
+  wall_relaxation: 0.3
+  include_viscous_dissipation: true
+  viscous_heating_coeff: 0.003
+  Tmin: 240.0
+  Tmax: 420.0
+
+performance:
+  force_reference_pressure: outlet
+  stiffness_dh: 0.1e-6
+  compute_stiffness: true
+
+output:
+  dir: results/design_shaft80_p1mpa
+  save_fields: true
+  save_plots: true
+
